@@ -1,0 +1,30 @@
+{
+  "manifest_version": 3,
+  "name": "Bobby Capture",
+  "version": "0.6.1",
+  "description": "Record a workflow: continuous screen recording plus a click/typing/navigation log with timestamps, exported as one bundle.zip you download yourself.",
+  "permissions": [
+    "tabs",
+    "webNavigation",
+    "downloads",
+    "scripting",
+    "storage"
+  ],
+  "host_permissions": ["<all_urls>"],
+  "background": {
+    "service_worker": "sw.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["http://*/*", "https://*/*"],
+      "js": ["blur.js", "content.js"],
+      "run_at": "document_start",
+      "all_frames": true,
+      "match_origin_as_fallback": true
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Bobby Capture"
+  }
+}

@@ -1,0 +1,122 @@
+<!doctype html>
+<meta charset="utf-8" />
+<title>Bobby Capture — recorder</title>
+<style>
+  body {
+    font: 15px/1.5 system-ui, -apple-system, sans-serif;
+    background: #101418;
+    color: #e8eaed;
+    margin: 0;
+    padding: 24px;
+    display: flex;
+    justify-content: center;
+  }
+  main { width: 100%; max-width: 860px; text-align: center; }
+  h1 { font-size: 18px; }
+  button {
+    font-size: 15px;
+    font-weight: 600;
+    padding: 10px 18px;
+    border: 0;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+  button:disabled { opacity: 0.5; cursor: default; }
+  #choose { background: #2e7d32; color: #fff; font-size: 16px; padding: 12px 22px; margin-top: 16px; }
+  #stop { background: #d93025; color: #fff; display: none; margin-top: 16px; }
+  #status { margin-top: 14px; color: #9aa0a6; min-height: 22px; }
+  .warn { margin-top: 18px; font-size: 13px; color: #5f6368; }
+
+  /* ---- review mode ---- */
+  #review { display: none; text-align: left; }
+  #player { width: 100%; max-height: 420px; background: #000; border-radius: 10px; margin-top: 8px; }
+  #trim {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    flex-wrap: wrap;
+    margin: 10px 0 4px;
+    font-size: 13px;
+    color: #9aa0a6;
+  }
+  #trim button { font-size: 12px; font-weight: 500; padding: 6px 10px; background: #2b3138; color: #e8eaed; }
+  #trimLabel { margin-left: 4px; }
+  #steps { margin-top: 12px; display: flex; flex-direction: column; gap: 8px; }
+  .card {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    background: #171c22;
+    border: 1px solid #2b3138;
+    border-radius: 10px;
+    padding: 8px 10px;
+  }
+  .card.off { opacity: 0.45; }
+  .card.trimmed { opacity: 0.3; }
+  .card input[type="checkbox"] { width: 18px; height: 18px; flex: none; }
+  .card img { width: 96px; height: 54px; object-fit: cover; border-radius: 6px; flex: none; background: #000; }
+  .card .noimg {
+    width: 96px; height: 54px; border-radius: 6px; flex: none; background: #22282f;
+    display: grid; place-items: center; color: #5f6368; font-size: 11px;
+  }
+  .card .mid { flex: 1; min-width: 0; }
+  .card input[type="text"] {
+    width: 100%;
+    box-sizing: border-box;
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    color: #e8eaed;
+    font-size: 14px;
+    padding: 4px 6px;
+  }
+  .card input[type="text"]:hover, .card input[type="text"]:focus { border-color: #3c4043; background: #1b2027; outline: none; }
+  .card .sub { font-size: 11.5px; color: #5f6368; padding-left: 6px; }
+  .card .sub .why { color: #b58b2a; }
+  .card .seek {
+    flex: none; font-size: 12px; font-weight: 500; padding: 6px 10px;
+    background: #22282f; color: #9aa0a6;
+  }
+  #exportRow { margin: 16px 0 6px; text-align: center; }
+  /* The only way out of this page. It was the secondary button next to a green
+     "Submit to Bobby", so it carried the quiet styling of an alternative; now it
+     is the action, and it is styled like one. */
+  #export { background: #2e7d32; color: #fff; font-size: 16px; padding: 12px 22px; }
+</style>
+<main>
+  <h1>Bobby Capture</h1>
+
+  <div id="pre">
+    <p>Pick what to record — choose the <b>Chrome window</b> so tab switches stay on camera.</p>
+    <button id="choose">Choose what to record</button>
+    <p class="warn">Keep this tab open while recording — it holds the recording. You can switch away; we'll jump you back to your tutorial tab automatically.</p>
+  </div>
+
+  <button id="stop">Stop recording</button>
+
+  <div id="review">
+    <h2 style="font-size:16px;margin:6px 0 2px;">Review before export</h2>
+    <p style="color:#9aa0a6;font-size:13px;margin:2px 0 0;">
+      Untick anything that isn't a real tutorial step, rename steps if needed, and trim dead air
+      off the start/end. The full recording still ships in the bundle; your edits travel with it
+      in capture.json, so whatever reads the bundle honours them.
+    </p>
+    <video id="player" controls></video>
+    <div id="trim">
+      <span>Trim:</span>
+      <button id="trimStart">Set start at playhead</button>
+      <button id="trimEnd">Set end at playhead</button>
+      <button id="trimClear">Clear</button>
+      <span id="trimLabel">full recording</span>
+    </div>
+    <div id="steps"></div>
+    <div id="exportRow">
+      <button id="export">Download bundle.zip</button>
+    </div>
+  </div>
+
+  <div id="status"></div>
+</main>
+<script src="vendor/jszip.min.js"></script>
+<script src="db.js"></script>
+<script src="recorder.js"></script>

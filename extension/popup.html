@@ -1,0 +1,77 @@
+<!doctype html>
+<meta charset="utf-8" />
+<title>Bobby Capture</title>
+<style>
+  body {
+    font: 13px/1.45 system-ui, -apple-system, sans-serif;
+    width: 300px;
+    margin: 0;
+    padding: 14px;
+    background: #101418;
+    color: #e8eaed;
+  }
+  h1 { font-size: 14px; margin: 0 0 10px; }
+  label { display: block; margin: 8px 0 3px; color: #9aa0a6; font-size: 12px; }
+  input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 7px 8px;
+    border-radius: 6px;
+    border: 1px solid #3c4043;
+    background: #1b1f24;
+    color: #e8eaed;
+  }
+  button {
+    width: 100%;
+    margin-top: 12px;
+    padding: 9px 0;
+    border: 0;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  #start { background: #2e7d32; color: #fff; }
+  #stop { background: #d93025; color: #fff; display: none; }
+  button:disabled { opacity: 0.5; cursor: default; }
+  #status { margin-top: 10px; min-height: 18px; color: #9aa0a6; font-size: 12px; }
+  #status.rec { color: #f28b82; }
+  .hint { margin-top: 8px; color: #5f6368; font-size: 11px; }
+  details { margin-top: 12px; border-top: 1px solid #3c4043; padding-top: 10px; }
+  summary { cursor: pointer; color: #9aa0a6; font-size: 12px; user-select: none; }
+  .blur-row { display: flex; align-items: center; gap: 6px; margin: 6px 0; }
+  .blur-row input[type="checkbox"] { width: auto; margin: 0; }
+  .blur-row span { font-size: 12px; color: #e8eaed; }
+  .presets { display: grid; grid-template-columns: 1fr 1fr; gap: 0 8px; margin-left: 20px; }
+  .presets .blur-row span { color: #9aa0a6; }
+  #pick {
+    background: #3c4043;
+    color: #e8eaed;
+    margin-top: 8px;
+    font-weight: 500;
+    font-size: 12px;
+    padding: 7px 0;
+  }
+</style>
+<h1>Bobby Capture</h1>
+<label for="title">Tutorial title</label>
+<input id="title" placeholder="How to …" autocomplete="off" />
+<label for="software">Software</label>
+<input id="software" placeholder="e.g. salesforce" autocomplete="off" />
+<button id="start">Start recording</button>
+<button id="stop">Stop recording</button>
+<details id="blurBox">
+  <summary>Blur sensitive info</summary>
+  <label class="blur-row"><input type="checkbox" id="blurEnabled" /><span>Auto-blur while recording</span></label>
+  <div class="presets">
+    <label class="blur-row"><input type="checkbox" data-preset="email" /><span>Emails</span></label>
+    <label class="blur-row"><input type="checkbox" data-preset="phone" /><span>Phone numbers</span></label>
+    <label class="blur-row"><input type="checkbox" data-preset="ssn" /><span>SSNs</span></label>
+    <label class="blur-row"><input type="checkbox" data-preset="creditCard" /><span>Card numbers</span></label>
+    <label class="blur-row"><input type="checkbox" data-preset="ipAddress" /><span>IP addresses</span></label>
+    <label class="blur-row"><input type="checkbox" data-preset="macAddress" /><span>MAC addresses</span></label>
+  </div>
+  <button id="pick">Pick elements to hide on this page…</button>
+</details>
+<div id="status"></div>
+<div class="hint">Pick the <b>Chrome window</b> in the share dialog so tab switches stay on camera.</div>
+<script src="popup.js"></script>
