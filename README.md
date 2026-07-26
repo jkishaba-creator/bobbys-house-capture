@@ -104,14 +104,27 @@ is committed.
 ## Packaging a build for distribution
 
 Bobby's House vendors a built zip at `public/bobby-capture-extension-v<version>.zip` so that
-installing never leaves the site. To cut one:
+installing never leaves the site, and each release here carries the same artifact. To cut one, from
+the repo root:
 
 ```bash
-cd extension && zip -r ../bobby-capture-extension-v0.6.1.zip . && cd ..
+zip -r bobby-capture-extension-v0.6.1.zip extension
 ```
 
-**Entry names must use forward slashes.** `Compress-Archive` on Windows PowerShell 5.1 writes
-backslashes, which unpack into a flat mess on macOS and Linux — use `zip`, or Git Bash's.
+Two things about that command are load-bearing:
+
+- **Zip the `extension` folder, not its contents.** Every entry must be prefixed `extension/`, so the
+  download unpacks into one folder you can hand to "Load unpacked". Running `zip` from *inside*
+  `extension/` drops the prefix and unpacks as loose files instead.
+- **Entry names must use forward slashes.** `Compress-Archive` on Windows PowerShell 5.1 writes
+  backslashes, which unpack into a flat mess on macOS and Linux. Use `zip`, or any tool that writes
+  POSIX separators.
+
+Check a build before shipping it — every line should start `extension/` and contain no backslashes:
+
+```bash
+python -m zipfile -l bobby-capture-extension-v0.6.1.zip
+```
 
 ## Credits
 
